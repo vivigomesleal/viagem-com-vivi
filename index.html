@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6650a9">
+  <meta name="description" content="Organize roteiros, destinos, pagamentos e memórias da sua viagem.">
+  <title>Partiu! • Viagens da Vivi</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">✈</span><div>partiu<span>!</span><small>Meu passaporte de aventuras</small></div></div>
+      <div class="side-trip">
+        <label for="trip-select">Sua viagem</label>
+        <select id="trip-select" aria-label="Selecionar viagem"></select>
+        <button class="new-trip button" data-action="new-trip">＋ Nova viagem</button>
+      </div>
+      <nav class="nav" aria-label="Menu principal">
+        <button data-page="home"><span>🏠</span><b>Visão geral</b></button>
+        <button data-page="route"><span>🗺️</span><b>Roteiro</b></button>
+        <button data-page="money"><span>💰</span><b>Finanças</b></button>
+        <button data-page="diary"><span>📒</span><b>Diário</b></button>
+        <button data-page="settings"><span>⚙️</span><b>Configurações</b></button>
+      </nav>
+      <div class="side-footer">Feito com 💜 por<br><strong>Vivi Gomes com GPT</strong></div>
+    </aside>
+    <div class="content">
+      <header class="topbar">
+        <div class="mobile-brand"><span aria-hidden="true">✈</span> partiu!</div>
+        <div class="header-trip">
+          <label for="mobile-trip" class="sr-only">Selecionar viagem</label>
+          <select id="mobile-trip"></select>
+        </div>
+        <span class="save-state" id="save-state">● Dados neste dispositivo</span>
+        <button class="icon-btn mobile-add" aria-label="Criar nova viagem" data-action="new-trip">＋</button>
+        <button class="icon-btn mobile-settings" aria-label="Configurações" data-page="settings">⚙</button>
+      </header>
+      <main id="main" tabindex="-1"></main>
+      <footer class="mobile-footer">Criado por Vivi Gomes com GPT 💜</footer>
+    </div>
+  </div>
+  <nav class="bottom-nav" aria-label="Menu mobile">
+    <button data-page="home"><span>🏠</span>Início</button>
+    <button data-page="route"><span>🗺️</span>Roteiro</button>
+    <button data-page="money"><span>💰</span>Finanças</button>
+    <button data-page="diary"><span>📒</span>Diário</button>
+  </nav>
+  <dialog id="modal"><form id="modal-form"><header class="dialog-head"><h2 id="modal-title"></h2><button type="button" class="icon-btn" data-action="close" aria-label="Fechar">×</button></header><div id="modal-body"></div><p id="modal-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button ghost" data-action="close">Cancelar</button><button type="submit" class="button primary" id="modal-submit">Salvar</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+</body>
+</html>
